@@ -127,13 +127,19 @@ public:
         }
     }
 
-    ValueType& front() const {
-        if (!head) throw std::runtime_error("List is empty");
+    ValueType& front() {
         return head->value;
     }
 
-    ValueType& back() const {
-        if (!tail) throw std::runtime_error("List is empty");
+    ValueType& back() {
+        return tail->value;
+    }
+
+    const ValueType& front() const {
+        return head->value;
+    }
+
+    const ValueType& back() const {
         return tail->value;
     }
 
